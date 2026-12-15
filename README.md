@@ -1,2 +1,7 @@
-# merkoenergy-web
-Página Web de Merko Energy - Firma Especializada en O&amp;G - Asesoría en Geociencias y desarrollo y evaluación de yacimientos en Perú y Latinoamérica.
+# MerKo Energy — sitio web
+
+Sitio estático de www.merkoenergy.com, publicado con GitHub Pages.
+
+- `index.html`: página principal
+- `foto_carnet.png`, `merko_energy_logo.png`, `merko_isotype_clean_transparent_512.png`: imágenes
+- `google23b17b624b8b0165.html`: verificación de Google Search Console
