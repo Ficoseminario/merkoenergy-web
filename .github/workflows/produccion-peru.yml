@@ -1,0 +1,34 @@
+name: Producción Perú (PeruPetro)
+
+on:
+  schedule:
+    - cron: "0 15 * * *"   # 10:00 en Lima
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: produccion-peru
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Leer PeruPetro y regenerar páginas
+        run: python scripts/produccion_peru.py
+      - name: Guardar cambios
+        run: |
+          if git diff --quiet; then echo "Sin cambios"; exit 0; fi
+          git config user.name "merko-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html produccion-peru.html data/produccion-peru.json
+          git commit -m "Producción Perú: datos al $(python -c 'import json;print(json.load(open("data/produccion-peru.json"))["last_day"])')"
+          git pull --rebase origin main
+          git push
