@@ -11,7 +11,7 @@ Uso:  python scripts/produccion_peru.py            (descarga de PeruPetro)
       python scripts/produccion_peru.py --json F   (usa agregados ya calculados)
 Si la descarga o la lectura fallan, termina con error y no toca la web.
 """
-import json, re, sys, pathlib, datetime, urllib.request, collections
+import json, os, re, sys, pathlib, datetime, urllib.request, collections
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 URL = ("https://www.perupetro.com.pe/wps/portal/corporativo/PerupetroSite/estadisticas/"
@@ -26,9 +26,11 @@ MESC = ['', 'ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct'
 
 
 def descargar():
-    req = urllib.request.Request(URL, headers={"User-Agent": "Mozilla/5.0 (compatible; MerKoEnergyBot/1.0; +https://www.merkoenergy.com)",
+    url = os.environ.get("FUENTE_URL") or URL
+    print("Descargando de", url.split("/wps/")[0])
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; MerKoEnergyBot/1.0; +https://www.merkoenergy.com)",
                                                "Accept-Language": "es-PE,es;q=0.9"})
-    with urllib.request.urlopen(req, timeout=120) as r:
+    with urllib.request.urlopen(req, timeout=180) as r:
         return r.read().decode("utf-8", "replace")
 
 
