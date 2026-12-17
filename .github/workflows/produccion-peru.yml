@@ -23,7 +23,7 @@ jobs:
           python-version: "3.12"
       - name: Leer PeruPetro y regenerar páginas
         env:
-          FUENTE_URL: ${{ vars.FUENTE_URL }}
+          FUENTE_URL: ${{ vars.FUENTE_URL || 'https://perupetro-merko.ficoseminario.workers.dev/' }}
         run: python scripts/produccion_peru.py
       - name: Guardar cambios
         run: |
