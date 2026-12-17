@@ -239,14 +239,19 @@ footer .legal{border-top:1px solid rgba(255,255,255,.08);margin-top:40px;padding
 .card.news img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
 .card.news .nb{padding:24px 26px 28px;display:flex;flex-direction:column;flex:1}
 .card.news .kick{font-size:13px;text-transform:uppercase;letter-spacing:.06em}
-/* ticker */
-.ticker{background:#0F2132;border-top:1px solid rgba(255,255,255,.08);height:46px;overflow:hidden}
-.ticker .tradingview-widget-container{height:46px}
-.ticker .tvfb{margin:0;line-height:46px;padding:0 max(5vw,18px);color:rgba(255,255,255,.7);font-size:13px;font-weight:600;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ticker .tradingview-widget-container:has(iframe) .tvfb{display:none}
-.hero .copy{padding-top:176px}
-.phead{padding-top:216px}
-@media(max-width:980px){.hero .copy{padding-top:176px}}
+/* markets box (TradingView market quotes) */
+.mbox{width:320px;background:rgba(22,42,60,.84);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.14);border-top:3px solid var(--gold);border-radius:6px;padding:12px 14px 10px;color:#fff}
+.mbox .mh{font-weight:700;color:var(--gold);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.mbox .tradingview-widget-container{min-height:300px}
+.mbox .tvfb{margin:8px 0;color:rgba(255,255,255,.7);font-size:13px}
+.mbox .tradingview-widget-container:has(iframe) .tvfb{display:none}
+.mbox .mf{font-size:10.5px;color:#AEB9C5;margin-top:4px}
+.hero .mbox.hero-m{position:absolute;z-index:3;top:110px;left:max(5vw,18px)}
+.phead .mbox.news-m{flex:0 0 320px}
+.hero .copy{padding-top:130px}
+.phead{padding-top:170px}
+@media(max-width:1100px){.hero .mbox.hero-m{position:static;width:auto;margin:0 max(5vw,18px) 28px;order:3}}
+@media(max-width:980px){.hero .copy{padding-top:130px}}
 
 .art{max-width:760px;margin:0 auto}
 .art .byline{color:var(--muted);font-size:14px;margin:0 0 26px}
