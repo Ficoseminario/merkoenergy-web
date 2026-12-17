@@ -181,6 +181,10 @@ def main():
     reemplazar(ROOT / "index.html", "produccion", home)
     reemplazar(ROOT / "produccion-peru.html", "produccion:pagina", page)
     print("OK", A["last_day"], A["months"][-1])
+    hoy = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-5))).date()
+    atraso = (hoy - datetime.date.fromisoformat(A["last_day"])).days
+    if "--json" not in args and atraso > 4:
+        raise SystemExit(f"AVISO: PeruPetro no publica datos nuevos desde hace {atraso} días (último: {A['last_day']})")
 
 
 if __name__ == "__main__":
